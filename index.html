@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Meu Amor ♥</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-black: #050505;
+      --gold: #e2b878;
+      --rose: #e87a90;
+      --text-light: #f6f2ee;
+      --text-soft: #d2c8cc;
+      --card-bg: rgba(255, 255, 255, 0.025);
+      --card-border: rgba(226, 184, 120, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-light);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ambient-light {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(232, 122, 144, 0.07) 0%, transparent 50%),
+        radial-gradient(circle at 75% 80%, rgba(226, 184, 120, 0.06) 0%, transparent 50%);
+    }
+
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem 6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #fff8f2 0%, var(--gold) 55%, var(--rose) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    .gold-line {
+      width: 90px;
+      height: 1px;
+      margin: 1.75rem auto 3rem;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--rose), transparent);
+      opacity: 0.75;
+    }
+
+    .letter-text {
+      font-size: clamp(1.25rem, 2.6vw, 1.5rem);
+      line-height: 1.85;
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    .letter-highlight {
+      font-style: italic;
+      color: #f3d7ab;
+      font-size: clamp(1.35rem, 2.8vw, 1.65rem);
+      padding-top: 0.5rem;
+    }
+
+    
+    .cards-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (max-width: 680px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .mini-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.75rem 1.35rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(232, 122, 144, 0.4);
+      box-shadow: 0 12px 30px -10px rgba(226, 184, 120, 0.12);
+    }
+
+    .mini-card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 0.65rem;
+    }
+
+    .mini-card p {
+      font-size: 1.1rem;
+      line-height: 1.55;
+      color: var(--text-soft);
+    }
+
+    
+    .love-btn {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: #fff6f0;
+      background: linear-gradient(135deg, rgba(226, 184, 120, 0.12), rgba(232, 122, 144, 0.14));
+      border: 1px solid rgba(226, 184, 120, 0.38);
+      border-radius: 999px;
+      padding: 0.9rem 2.4rem;
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+
+    .love-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--rose);
+      box-shadow: 0 0 24px rgba(232, 122, 144, 0.22);
+    }
+
+    .love-btn:active {
+      transform: scale(0.97);
+    }
+
+    .extra-phrase {
+      margin-top: 1.6rem;
+      min-height: 2.2rem;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: #f4c6ce;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .extra-phrase.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+   
+    @keyframes floatHeart {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 0) scale(0.6);
+      }
+      20% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--drift)), -150px) scale(1.05);
+      }
+    }
+
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      animation: floatHeart 2.2s ease-out forwards;
+      user-select: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-light"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <main class="container">
+    <h1 class="hero-title">Para você, que é tudo para mim</h1>
+    <div class="gold-line"></div>
+
+    <article class="letter-text">
+      <p>
+        Às vezes eu paro e fico pensando na sorte imensa que tive por cruzar o meu caminho com o teu. Você tem uma luz rara, capaz de transformar qualquer dia comum no melhor momento da minha semana apenas por existir e estar perto de mim.
+      </p>
+      <p>
+        Você é absurdamente linda por fora — cada traço do teu rosto, o brilho do teu olhar e o som da tua risada me encantam como na primeira vez. Mas o que me faz te admirar ainda mais é a mulher incrível que você é por dentro: doce, forte, autêntica e dona de um coração que torna tudo ao redor mais bonito.
+      </p>
+      <p class="letter-highlight">
+        “Você é única e perfeita exatamente do jeito que é, e amar você é a melhor parte dos meus dias.”
+      </p>
+    </article>
+
+    <section class="cards-grid">
+      <div class="mini-card">
+        <h2>O Teu Sorriso</h2>
+        <p>É o meu lugar favorito no mundo e a certeza de que tudo fica bem quando estou com você.</p>
+      </div>
+
+      <div class="mini-card">
+        <h2>A Tua Beleza</h2>
+        <p>Uma elegância natural e um brilho único que me tiram o fôlego todos os dias.</p>
+      </div>
+
+      <div class="mini-card">
+        <h2>O Teu Jeito</h2>
+        <p>A tua essência, a tua voz e cada pequeno detalhe teu que me faz te amar cada vez mais.</p>
+      </div>
+    </section>
+
+
+    <button id="love-btn" class="love-btn" type="button">Para você ♥</button>
+    <p id="extra-phrase" class="extra-phrase"></p>
+  </main>
+
+  <script>
+    // Frases extras exibidas ao clicar no botão
+    const phrases = [
+      'Você é a melhor parte da minha vida.',
+      'Meu coração encontrou casa no teu abraço.',
+      'Eu te amo mais do que palavras conseguem dizer.',
+      'Você ilumina todos os meus dias.',
+      'Com você, tudo faz sentido.'
+    ];
+
+    const loveBtn = document.getElementById('love-btn');
+    const extraPhrase = document.getElementById('extra-phrase');
+    let lastIndex = -1;
+
+    loveBtn.addEventListener('click', (e) => {
+      let index;
+      do {
+        index = Math.floor(Math.random() * phrases.length);
+      } while (index === lastIndex && phrases.length > 1);
+      lastIndex = index;
+
+      extraPhrase.classList.remove('visible');
+      setTimeout(() => {
+        extraPhrase.textContent = phrases[index];
+        extraPhrase.classList.add('visible');
+      }, 150);
+
+      const rect = loveBtn.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top;
+      spawnHearts(x, y);
+    });
+
+    function spawnHearts(x, y) {
+      const colors = ['#e87a90', '#e2b878', '#f4a2b2'];
+      for (let i = 0; i < 9; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'floating-heart';
+        heart.textContent = '♥';
+        heart.style.left = `${x + (Math.random() - 0.5) * 40}px`;
+        heart.style.top = `${y}px`;
+        heart.style.fontSize = `${Math.floor(Math.random() * 10) + 14}px`;
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        heart.style.setProperty('--drift', `${(Math.random() - 0.5) * 120}px`);
+        heart.style.animationDelay = `${Math.random() * 0.2}s`;
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 2400);
+      }
+    }
+
+    // Estrelas/partículas discretas no fundo preto
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function initCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(Math.floor((canvas.width * canvas.height) / 18000), 65);
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.3 + 0.4,
+        alpha: Math.random() * 0.5 + 0.15,
+        speedY: -Math.random() * 0.18 - 0.04,
+        gold: Math.random() > 0.4
+      }));
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        s.y += s.speedY;
+        if (s.y < -5) {
+          s.y = canvas.height + 5;
+          s.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.gold
+          ? `rgba(226, 184, 120, ${s.alpha})`
+          : `rgba(232, 122, 144, ${s.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    animate();
+  </script>
+</body>
+</html>
